@@ -1,0 +1,38 @@
+# Dependencies
+node_modules/
+frontend/node_modules/
+backend/node_modules/
+
+# Environment Variables
+.env
+.env.local
+.env.production
+frontend/.env
+backend/.env
+
+# IDE / OS
+.vscode/
+.idea/
+.DS_Store
+*.swp
+*.log
+
+# Build / Vercel
+.vercel/
+frontend/dist/
+backend/dist/
+frontend/.next/
+backend/.next/
+
+# Other
+.gemini/
+.agents/
+.agent/
+_agents/
+_agent/
+brain/
+task.md
+implementation_plan.md
+walkthrough.md
+deployment_guide.md
+tmp/

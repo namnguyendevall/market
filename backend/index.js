@@ -19,11 +19,12 @@ app.use(cors({
 app.use(express.json({ limit: '50mb' }));
 
 // Routes
+app.get('/health', (req, res) => res.json({ status: 'ok', timestamp: new Date() }));
 app.use('/api/auth', authRoutes);
 app.use('/api/products', productRoutes);
 
 const PORT = process.env.PORT || 5000;
-const MONGO_URI = process.env.MONGO_URI;
+const MONGO_URI = 'mongodb+srv://brother:b3FgYFjlTrNr66Ia@cluster0.l2zktuv.mongodb.net/bracshop?retryWrites=true&w=majority&appName=Cluster0';
 
 if (!MONGO_URI) {
     console.error('❌ MONGO_URI is not defined in environment variables!');

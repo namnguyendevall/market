@@ -15,7 +15,7 @@ router.post('/register', async (req, res) => {
         user = new User({ username, password: hashedPassword, zalo });
         await user.save();
 
-        const token = jwt.sign({ id: user._id, username: user.username }, process.env.JWT_SECRET, { expiresIn: '7d' });
+        const token = jwt.sign({ id: user._id, username: user.username }, 'supersecretkey_bracshop', { expiresIn: '7d' });
         res.status(201).json({ token, user: { id: user._id, username, zalo } });
     } catch (err) {
         res.status(500).json({ message: err.message });
@@ -34,7 +34,7 @@ router.post('/login', async (req, res) => {
         const isMatch = await bcrypt.compare(password, user.password);
         if (!isMatch) return res.status(400).json({ message: 'Invalid credentials' });
 
-        const token = jwt.sign({ id: user._id, username: user.username }, process.env.JWT_SECRET, { expiresIn: '7d' });
+        const token = jwt.sign({ id: user._id, username: user.username }, 'supersecretkey_bracshop', { expiresIn: '7d' });
         res.json({ token, user: { id: user._id, username: user.username, zalo: user.zalo } });
     } catch (err) {
         res.status(500).json({ message: err.message });

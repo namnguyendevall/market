@@ -6,9 +6,9 @@ const cloudinary = require('cloudinary').v2;
 
 // Cloudinary configuration
 cloudinary.config({
-    cloud_name: process.env.CLOUDINARY_CLOUD_NAME,
-    api_key: process.env.CLOUDINARY_API_KEY,
-    api_secret: process.env.CLOUDINARY_API_SECRET
+    cloud_name: 'drqghctkr',
+    api_key: '892697617882689',
+    api_secret: 'x0GM0bGYxHNuvYwILrKb6Nm6-pA'
 });
 
 // Get all available products
@@ -28,7 +28,7 @@ router.post('/', auth, async (req, res) => {
         let imageUrl = image;
         
         // If it's a base64 image and cloudinary is configured, upload it
-        if (image && image.startsWith('data:image') && process.env.CLOUDINARY_CLOUD_NAME !== 'your_cloud_name') {
+        if (image && image.startsWith('data:image') && 'drqghctkr' !== 'your_cloud_name') {
             const uploadRes = await cloudinary.uploader.upload(image, {
                 folder: 'bracshop'
             });

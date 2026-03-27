@@ -1,6 +1,6 @@
 import axios from 'axios';
 
-const API_BASE_URL = 'https://vltk-gg2lfmsfu-nguyen-nams-projects-3306de92.vercel.app/api';
+const API_BASE_URL = 'https://marketbe-six.vercel.app/api/';
 
 const api = axios.create({
   baseURL: API_BASE_URL,
